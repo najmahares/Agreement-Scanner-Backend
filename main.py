@@ -24,9 +24,10 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
+
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=["localhost", "127.0.0.1", "agreement-risk-scanner.onrender.com", "your-frontend.vercel.app"],
+    allowed_hosts=["localhost", "127.0.0.1", "agreement-scanner-backend.onrender.com", ".onrender.com"],
 )
 
 app.add_middleware(
@@ -39,6 +40,12 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(scans_router)
+
+@app.get("/")
+def root():
+    return {
+        "message": "Agreement Risk Scanner API is running! Visit /docs for documentation."
+    }
 
 @app.get("/health")
 def health_check():
