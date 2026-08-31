@@ -15,11 +15,10 @@ from app.routers.scans import router as scans_router
 
 Base.metadata.create_all(bind=engine)
 
-# --- Automatic migrations for existing databases ---
 def run_migrations():
     inspector = inspect(engine)
 
-    # Add columns to users table
+    
     user_columns = [col['name'] for col in inspector.get_columns('users')]
     if 'is_verified' not in user_columns:
         with engine.begin() as conn:
