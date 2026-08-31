@@ -72,3 +72,4 @@ watchfiles==1.2.0
 websockets==16.1.1
 wheel==0.48.0
 wrapt==2.4.0
+psycopg2-binary==2.9.9
