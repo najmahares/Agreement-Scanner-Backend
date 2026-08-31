@@ -32,12 +32,11 @@ class User(Base):
         default=True,
         nullable=False,
     )
-
     is_verified: Mapped[bool] = mapped_column(
-        Boolean,
-        default=False,
-        nullable=False,
-    )
+    Boolean,
+    default=True,  
+    nullable=False,
+)
 
     verification_token: Mapped[str | None] = mapped_column(
         String(255),
