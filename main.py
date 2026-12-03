@@ -58,7 +58,7 @@ app.add_middleware(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins.split(","),
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
